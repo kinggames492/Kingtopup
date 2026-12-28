@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kingtopup — Free Fire Diamond Top-Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131823;
+      --surface-hover: #1a2130;
+      --border: #242e42;
+      --text: #f3f6fc;
+      --muted: #93a1b8;
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.25);
+      --ok: #10b981;
+      --err: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(245, 158, 11, 0.12), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.1), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(90deg, #fff, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .step-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #0b0e14;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="tel"] {
+      width: 100%;
+      background: #0d111a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      margin-bottom: 12px;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .pkg {
+      background: #0d111a;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .pkg:hover {
+      background: var(--surface-hover);
+      border-color: #364563;
+    }
+
+    .pkg.active {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.08);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+
+    .pkg-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .pkg-price {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .methods {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .method-btn {
+      padding: 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #0d111a;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .method-btn.active[data-method="bKash"] {
+      border-color: #e2136e;
+      background: rgba(226, 19, 110, 0.12);
+    }
+
+    .method-btn.active[data-method="Nagad"] {
+      border-color: #f7941d;
+      background: rgba(247, 148, 29, 0.12);
+    }
+
+    .note-box {
+      background: #0d111a;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .summary strong {
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #0b0e14;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s, opacity 0.2s;
+    }
+
+    .submit-btn:hover { opacity: 0.95; }
+    .submit-btn:active { transform: scale(0.99); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .status.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+
+    .status.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .status.info {
+      display: block;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Manual Fast Delivery (5–15 min)</div>
+      <h1>KINGTOPUP</h1>
+      <p class="subtitle">Free Fire Diamond Top-Up • BD Server</p>
+    </header>
+
+    <form id="topupForm">
+      <!-- Step 1: Player Info -->
+      <div class="card">
+        <div class="step-title"><span class="step-num">1</span> Player Details</div>
+        <label for="uid">Free Fire Player UID</label>
+        <input type="text" id="uid" inputmode="numeric" placeholder="e.g. 1234567890" required />
+        <label for="phone">Your WhatsApp Number</label>
+        <input type="tel" id="phone" placeholder="01XXXXXXXXX" required />
+      </div>
+
+      <!-- Step 2: Package -->
+      <div class="card">
+        <div class="step-title"><span class="step-num">2</span> Select Diamond Package</div>
+        <div class="packages" id="packageGrid"></div>
+      </div>
+
+      <!-- Step 3: Payment Preference -->
+      <div class="card">
+        <div class="step-title"><span class="step-num">3</span> Preferred Payment Method</div>
+        <div class="methods">
+          <button type="button" class="method-btn active" data-method="bKash">bKash</button>
+          <button type="button" class="method-btn" data-method="Nagad">Nagad</button>
+        </div>
+
+        <div class="note-box">
+          After you place the order, we'll message your WhatsApp privately with the payment number so your info and ours stay safe.
+        </div>
+
+        <div class="summary">
+          <span id="selectedLabel">25 Diamonds</span>
+          <strong id="selectedPrice">৳25</strong>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Place Top-Up Order</button>
+        <div class="status" id="statusBox"></div>
+      </div>
+    </form>
+
+    <footer>
+      Kingtopup • Safe manual top-up via Telegram alerts
+    </footer>
+  </div>
+
+  <script>
+    // PUT YOUR EXACT RENDER URL HERE (keep /api/topup at the end)
+    const BACKEND_URL = 'https://YOUR-EXACT-RENDER-URL.onrender.com/api/topup';
+
+    const PACKAGES = [
+      { id: '25',     name: '25 Diamonds',       price: 25 },
+      { id: '50',     name: '50 Diamonds',       price: 45 },
+      { id: '115',    name: '115 Diamonds',      price: 85 },
+      { id: '240',    name: '240 Diamonds',      price: 170 },
+      { id: '610',    name: '610 Diamonds',      price: 420 },
+      { id: 'weekly', name: 'Weekly Membership', price: 165 }
+    ];
+
+    let selectedPkg = PACKAGES[0];
+    let selectedMethod = 'bKash';
+
+    const packageGrid = document.getElementById('packageGrid');
+    const selectedLabel = document.getElementById('selectedLabel');
+    const selectedPrice = document.getElementById('selectedPrice');
+    const form = document.getElementById('topupForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusBox = document.getElementById('statusBox');
+
+    function renderPackages() {
+      packageGrid.innerHTML = PACKAGES.map(p => `
+        <button type="button" class="pkg ${p.id === selectedPkg.id ? 'active' : ''}" data-id="${p.id}">
+          <div class="pkg-name">${p.name}</div>
+          <div class="pkg-price">৳${p.price}</div>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.pkg').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedPkg = PACKAGES.find(p => p.id === btn.dataset.id);
+          selectedLabel.textContent = selectedPkg.name;
+          selectedPrice.textContent = `৳${selectedPkg.price}`;
+          renderPackages();
+        });
+      });
+    }
+
+    document.querySelectorAll('.method-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedMethod = btn.dataset.method;
+      });
+    });
+
+    function showStatus(type, msg) {
+      statusBox.className = `status ${type}`;
+      statusBox.textContent = msg;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const uid = document.getElementById('uid').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      if (!uid || !phone) {
+        showStatus('err', 'Please fill in your Free Fire UID and WhatsApp number.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending order...';
+      showStatus('info', 'Sending to server... (if it was sleeping, this can take 20–40 seconds)');
+
+      try {
+        const res = await fetch(BACKEND_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            uid,
+            phone,
+            package: selectedPkg.name,
+            price: selectedPkg.price,
+            method: selectedMethod,
+            trxId: 'Pending (contact via WhatsApp)'
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          throw new Error(data.error || `Server error (${res.status})`);
+        }
+
+        showStatus('ok', 'Order sent! Check your WhatsApp shortly for payment details.');
+        form.reset();
+      } catch (err) {
+        showStatus('err', `Could not reach backend: ${err.message}. Check that your Render URL is live and ends with /api/topup.`);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Place Top-Up Order';
+      }
+    });
+
+    renderPackages();
+  </script>
+</body>
+</html>
