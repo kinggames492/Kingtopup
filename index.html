@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kingtopup - Free Fire UID Top-Up</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #1e293b;
+      width: 100%;
+      max-width: 420px;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; color: #facc15; text-align: center; }
+    .subtitle { text-align: center; font-size: 13px; color: #cbd5e1; margin-bottom: 18px; }
+    .notice {
+      background: #0f172a;
+      border-left: 3px solid #facc15;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #e2e8f0;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+    label { display: block; font-size: 13px; margin: 12px 0 6px; color: #cbd5e1; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      margin-top: 18px;
+      padding: 12px;
+      background: #facc15;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    #status {
+      margin-top: 14px;
+      font-size: 13px;
+      text-align: center;
+      min-height: 18px;
+    }
+    .ok { color: #4ade80; }
+    .err { color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Kingtopup</h1>
+    <p class="subtitle">Free Fire UID Top-Up (BD Server)</p>
+
+    <div class="notice">
+      <strong>How to order:</strong> Enter your UID, pick a pack, and leave your Telegram/Discord/FB handle. We'll message you privately with payment details (bKash/Nagad).
+    </div>
+
+    <form id="orderForm">
+      <label for="uid">Free Fire Player ID (UID)</label>
+      <input type="text" id="uid" placeholder="e.g. 1234567890" required />
+
+      <label for="pack">Select Pack</label>
+      <select id="pack" required>
+        <option value="25 Diamonds - 25 BDT">25 Diamonds - ৳25</option>
+        <option value="100 Diamonds - 80 BDT">100 Diamonds - ৳80</option>
+        <option value="Weekly Membership - 165 BDT">Weekly Membership - ৳165</option>
+        <option value="Monthly Membership - 810 BDT">Monthly Membership - ৳810</option>
+      </select>
+
+      <label for="contact">Your Contact (Telegram / Discord / FB)</label>
+      <input type="text" id="contact" placeholder="e.g. @yourusername" required />
+
+      <label for="note">Extra Note (Optional - e.g. In-Game Name)</label>
+      <textarea id="note" rows="2" placeholder="Your IGN to avoid UID mistakes"></textarea>
+
+      <button type="submit" id="submitBtn">Place Order</button>
+      <div id="status"></div>
+    </form>
+  </div>
+
+  <script>
+    // Replace with your real Render backend URL
+    const BACKEND_URL = 'https://YOUR-RENDER-URL.onrender.com/api/topup';
+
+    const form = document.getElementById('orderForm');
+    const statusEl = document.getElementById('status');
+    const btn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      statusEl.className = '';
+      statusEl.textContent = 'Sending order...';
+
+      const uid = document.getElementById('uid').value.trim();
+      const pack = document.getElementById('pack').value;
+      const contact = document.getElementById('contact').value.trim();
+      const note = document.getElementById('note').value.trim();
+
+      try {
+        const res = await fetch(BACKEND_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            uid,
+            pack,
+            trxId: 'Pay in DM',
+            senderNote: `Contact: ${contact}${note ? ' | IGN/Note: ' + note : ''}`
+          })
+        });
+
+        const data = await res.json();
+        if (res.ok && data.success) {
+          statusEl.className = 'ok';
+          statusEl.textContent = `Order received! ID: ${data.orderId}. We'll message you shortly.`;
+          form.reset();
+        } else {
+          statusEl.className = 'err';
+          statusEl.textContent = data.error || 'Could not place order. Try again.';
+        }
+      } catch (err) {
+        statusEl.className = 'err';
+        statusEl.textContent = 'Server is waking up or unreachable. Try again in a moment.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
