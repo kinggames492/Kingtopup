@@ -369,6 +369,14 @@
 
     renderPackages();
     renderSummary();
+  </script>  <script>
+    const BASE = 'https://kingtopup-backup.onrender.com'; // no slash at end
+    fetch(BASE + "/")
+      .then((r) => r.text())
+      .then((text) => console.log("RENDER PING:", text))
+      .catch((err) => console.error("RENDER PING FAILED:", err));
   </script>
+
+
 </body>
 </html>
