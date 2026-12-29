@@ -394,7 +394,7 @@
         body: JSON.stringify(payload)
       });
 
-      const data = await res.text();
+      
       
        const rawText = await res.text();
 if (!res.ok) throw new Error(`HTTP ${res.status}: ${rawText}`);
