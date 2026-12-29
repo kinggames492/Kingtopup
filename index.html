@@ -395,9 +395,11 @@
       });
 
       const data = await res.text();
-      if (!res.ok) {
-        throw new Error(`Server ${res.status}: ${data}`);
-      }
+      
+       const rawText = await res.text();
+if (!res.ok) throw new Error(`HTTP ${res.status}: ${rawText}`);
+
+      
 
       alert('Order sent!');
       orderForm.reset();
