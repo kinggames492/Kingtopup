@@ -348,21 +348,24 @@
       };
 
       try {
-        const res = await fetch${BACKEND_URL} /api/order',) {
-
+        const res = await fetch(`${BACKEND_URL}/api/order`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
 
-        if (!res.ok) throw new Error(`Server returned ${res.status}`);
+        const rawText = await res.text();
+        if (!res.ok) throw new Error(`HTTP ${res.status}: ${rawText}`);
 
         statusMsg.className = 'status ok';
         statusMsg.textContent = 'Order submitted! Check Telegram for confirmation.';
         e.target.reset();
+        selectedPkg = PACKAGES[0];
+        renderPackages();
+        renderSummary();
       } catch (err) {
         statusMsg.className = 'status err';
-        statusMsg.textContent = `Could not submit order (${err.message}). Verify your backend route.`;
+        statusMsg.textContent = `Error: ${err.message}`;
       } finally {
         submitBtn.disabled = false;
       }
@@ -370,47 +373,6 @@
 
     renderPackages();
     renderSummary();
-  
-
-<script>
-  const orderForm = document.getElementById('order-form'); // match your form's ID
-  const submitBtn = document.getElementById('submit-btn'); // match your button's ID
-
-  orderForm.addEventListener('submit', async (e) => {
-    e.preventDefault(); // stops page reload before fetch finishes
-    submitBtn.disabled = true;
-
-    const payload = {
-      uid: document.getElementById('uid').value,
-      pack: document.getElementById('pack').value,
-      paymentMethod: document.getElementById('payment').value,
-      contact: document.getElementById('contact').value
-    };
-
-    try {
-      const res = await fetch('https://kingtopup-backup.onrender.com/api/order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-
-      
-      
-       const rawText = await res.text();
-if (!res.ok) throw new Error(`HTTP ${res.status}: ${rawText}`);
-
-      
-
-      alert('Order sent!');
-      orderForm.reset();
-    } catch (err) {
-      console.error('Order failed:', err);
-      alert('Could not send order: ' + err.message);
-    } finally {
-      submitBtn.disabled = false;
-    }
-  });
-</script>
-
+  </script>
 </body>
 </html>
