@@ -487,13 +487,13 @@
     <a class="nav-item" href="#pkgSection"><span>💎</span><span>Packages</span></a>
     <a class="nav-item" href="#orderForm"><span class="nav-plus">+</span><span>Order</span></a>
     <a class="nav-item" href="#paySection"><span>💳</span><span>bKash</span></a>
-    <a class="nav-item" id="supportLink" href="https://wa.me/8801XXXXXXXXX" target="_blank" rel="noopener"><span>🎧</span><span>Support</span></a>
+    <a class="nav-item" href="#paySection"><span>🎧</span><span>Help</span></a>
   </nav>
 
   <script>
     const BACKEND_URL = 'https://kingtopup-backup.onrender.com';
     const ORDER_ROUTE = '/api/order'; // Match your backend app.post(...) route
-    const CONTACT_NUMBER = '01705375131'; // Same 11-digit number for bKash & WhatsApp
+    const BKASH_NUMBER = '01705375131'; // Put your 11-digit bKash number here
 
     const CATALOG = {
       uid: [
@@ -526,13 +526,8 @@
     const submitBtn = document.getElementById('submitBtn');
     const copyBtn = document.getElementById('copyBtn');
     const bkashNumberEl = document.getElementById('bkashNumber');
-    const supportLink = document.getElementById('supportLink');
 
-    const normalizedNum = CONTACT_NUMBER.replace(/\D/g, '');
-    bkashNumberEl.textContent = CONTACT_NUMBER;
-    if (normalizedNum.startsWith('01') && normalizedNum.length === 11) {
-      supportLink.href = `https://wa.me/88${normalizedNum}`;
-    }
+    bkashNumberEl.textContent = BKASH_NUMBER;
 
     document.getElementById('closeNotice').addEventListener('click', () => {
       document.getElementById('noticeBar').style.display = 'none';
