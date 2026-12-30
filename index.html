@@ -3,232 +3,462 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KingTopup — Free Fire Diamond Top-Up</title>
+  <title>KINGTOPUP — Free Fire Top-Up</title>
   <style>
     :root {
-      --bg: #080c14;
-      --card: #101724;
-      --card-2: #151f30;
-      --border: #1e2d45;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #00e5ff;
-      --accent-glow: rgba(0, 229, 255, 0.25);
+      --red: #990f24;
+      --red-dark: #6e0818;
+      --red-soft: #fde8ec;
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #6b7280;
+      --border: #e5e7eb;
       --bkash: #e2136e;
-      --success: #22c55e;
-      --danger: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
 
     body {
-      background: radial-gradient(circle at top, #122038 0%, var(--bg) 55%);
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      padding: 16px 14px 40px;
+      padding-bottom: 84px;
     }
 
-    .container { max-width: 520px; margin: 0 auto; }
-
-    .hero {
-      text-align: center;
-      padding: 20px 16px 18px;
-      margin-bottom: 16px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(0, 229, 255, 0.12), rgba(226, 19, 110, 0.08));
-      border: 1px solid var(--border);
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
-    .brand { font-size: 26px; font-weight: 800; letter-spacing: 0.5px; color: #fff; }
-    .brand span { color: var(--accent); }
-    .tagline { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 19px;
+      color: var(--red);
+      letter-spacing: 0.3px;
+    }
 
-    .badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-    .badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 10px;
+    .logo-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--red);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+    }
+
+    .wallet-pill {
+      background: var(--red);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .notice {
+      display: flex;
+      align-items: center;
+      background: #fff;
       border: 1px solid var(--border);
-      color: #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .notice-tag {
+      background: var(--red);
+      color: #fff;
+      font-weight: 800;
+      padding: 9px 12px;
+      white-space: nowrap;
+    }
+
+    .notice-text {
+      flex: 1;
+      padding: 8px 10px;
+      color: #374151;
+      font-weight: 500;
+    }
+
+    .notice-x {
+      background: none;
+      border: none;
+      padding: 0 12px;
+      font-size: 16px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .banner {
+      background: linear-gradient(120deg, #1b0509 0%, #5c0916 55%, #990f24 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(153, 15, 36, 0.25);
+    }
+
+    .banner-kicker {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .banner h2 { font-size: 20px; font-weight: 900; line-height: 1.2; }
+    .banner p { font-size: 12px; color: #fecdd3; margin-top: 6px; line-height: 1.45; }
+
+    .banner-link {
+      display: inline-block;
+      margin-top: 10px;
+      background: #fff;
+      color: var(--red);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .dots span { width: 14px; height: 4px; border-radius: 999px; background: #d1d5db; }
+    .dots span.active { background: var(--red); width: 22px; }
+
+    .sec-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 900;
+      margin: 14px 0 10px;
+      color: var(--text);
+    }
+    .sec-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--red);
+    }
+
+    .cats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s ease;
+    }
+
+    .cat-card.active {
+      border-color: var(--red);
+      box-shadow: 0 0 0 2px rgba(153, 15, 36, 0.18);
+    }
+
+    .cat-art {
+      height: 86px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 8px;
+      background: radial-gradient(circle at top, #b91c1c, #3b0712);
+    }
+
+    .cat-name {
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1f2937;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      padding: 14px;
+      margin-bottom: 12px;
     }
 
-    .step-title { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; margin-bottom: 12px; }
-    .step-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #050a12;
-      font-size: 13px;
+    .step-head {
+      font-size: 14px;
       font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--red);
+    }
+
+    .packages {
       display: grid;
-      place-items: center;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
     }
 
-    .packages { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .pkg {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      cursor: pointer;
-      text-align: left;
-      transition: 0.15s ease;
-      color: var(--text);
-    }
-    .pkg:hover { border-color: #385073; }
-    .pkg.active {
-      border-color: var(--accent);
-      background: rgba(0, 229, 255, 0.08);
-      box-shadow: 0 0 0 2px var(--accent-glow);
-    }
-    .pkg-name { font-size: 14px; font-weight: 700; }
-    .pkg-price { font-size: 13px; color: var(--accent); font-weight: 700; margin-top: 4px; }
-
-    .methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .method {
-      padding: 11px 6px;
+      border: 1.5px solid var(--border);
+      background: #fafafa;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
+      padding: 11px;
+      text-align: left;
       cursor: pointer;
-      transition: 0.15s ease;
+      transition: 0.12s ease;
     }
+
+    .pkg.active {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .pkg-name { font-size: 13px; font-weight: 800; color: #111827; }
+    .pkg-price { font-size: 13px; font-weight: 900; color: var(--red); margin-top: 3px; }
+
+    .methods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .method {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .method.active {
-      background: rgba(226, 19, 110, 0.18);
       border-color: var(--bkash);
-      color: #fff;
-      box-shadow: 0 0 0 2px rgba(226, 19, 110, 0.25);
+      background: #fdf2f8;
+      color: var(--bkash);
     }
+
     .method:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .pay-box {
-      background: rgba(226, 19, 110, 0.08);
-      border: 1px solid rgba(226, 19, 110, 0.35);
+      background: #fdf2f8;
+      border: 1px solid #fbcfe8;
       border-radius: 10px;
-      padding: 12px;
-      font-size: 13px;
-      line-height: 1.5;
+      padding: 11px;
+      font-size: 12px;
     }
-    .pay-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; }
-    .pay-num { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: 0.5px; }
+
+    .pay-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 6px 0;
+    }
+
+    .pay-num { font-size: 17px; font-weight: 900; color: #111827; }
+
     .copy-btn {
       background: var(--bkash);
       color: #fff;
       border: none;
-      border-radius: 8px;
+      border-radius: 7px;
       padding: 6px 12px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    label { display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin: 10px 0 6px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin: 10px 0 5px; }
     label:first-of-type { margin-top: 0; }
+
     input {
       width: 100%;
-      padding: 12px;
+      padding: 11px 12px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #0a101b;
-      color: #fff;
+      border: 1px solid #d1d5db;
       font-size: 14px;
       outline: none;
+      background: #fff;
     }
-    input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-glow); }
-    .hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
 
-    .summary-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
-    .summary-row strong { color: #fff; }
+    input:focus { border-color: var(--red); }
+
+    .hint { font-size: 11px; color: var(--muted); margin-top: 5px; }
+
+    .summary-line { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; color: #4b5563; }
     .summary-total {
       display: flex;
       justify-content: space-between;
       border-top: 1px dashed var(--border);
-      padding-top: 10px;
-      margin-top: 8px;
+      padding-top: 9px;
+      margin-top: 6px;
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 900;
     }
-    .summary-total span:last-child { color: var(--accent); }
+    .summary-total span:last-child { color: var(--red); }
 
     .submit-btn {
       width: 100%;
-      padding: 14px;
       margin-top: 12px;
+      padding: 13px;
       border: none;
-      border-radius: 12px;
-      background: linear-gradient(90deg, #00c6ff, #00e5ff);
-      color: #050a12;
+      border-radius: 11px;
+      background: var(--red);
+      color: #fff;
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
-      transition: 0.15s ease;
     }
+
     .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .status { margin-top: 12px; padding: 11px 12px; border-radius: 10px; font-size: 13px; display: none; line-height: 1.4; }
-    .status.ok { display: block; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.4); color: #86efac; }
-    .status.err { display: block; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
+    .status { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 12px; display: none; }
+    .status.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .status.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
 
-    .footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 16px; }
-    .footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px 10px;
+      z-index: 40;
+    }
+
+    .nav-item {
+      text-decoration: none;
+      color: #6b7280;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-item.active { color: var(--red); }
+
+    .nav-plus {
+      width: 38px;
+      height: 38px;
+      margin: -16px auto 0;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(153, 15, 36, 0.35);
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="hero">
-      <div class="brand">KING<span>TOPUP</span></div>
-      <div class="tagline">Fast &amp; Trusted Free Fire Diamond Top-Up (BD)</div>
-      <div class="badges">
-        <span class="badge">⚡ Fast Delivery</span>
-        <span class="badge">🛡️ Safe UID Top-Up</span>
-        <span class="badge">💗 bKash Only</span>
+  <header class="topbar" id="top">
+    <div class="logo">
+      <div class="logo-badge">K</div>
+      <span>KINGTOPUP</span>
+    </div>
+    <a class="wallet-pill" id="headerPrice" href="#orderForm">bKash ৳105</a>
+  </header>
+
+  <main class="container">
+    <div class="notice" id="noticeBar">
+      <div class="notice-tag">● NOTICE</div>
+      <div class="notice-text">Manual UID top-up open. Send exact bKash amount &amp; submit TrxID.</div>
+      <button type="button" class="notice-x" id="closeNotice" aria-label="Close notice">×</button>
+    </div>
+
+    <section class="banner">
+      <div class="banner-kicker">FAST BD SERVER</div>
+      <h2>FREE FIRE TOP-UP</h2>
+      <p>Select a category below, send via bKash Send Money, and paste your TrxID for verification.</p>
+      <a class="banner-link" href="#orderForm">Order Now</a>
+    </section>
+
+    <div class="dots">
+      <span class="active"></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="sec-title">TOPUP</div>
+    <div class="cats" id="catGrid">
+      <div class="cat-card active" data-cat="uid">
+        <div class="cat-art">UID TOPUP</div>
+        <div class="cat-name">ID Code TopUp</div>
+      </div>
+      <div class="cat-card" data-cat="membership">
+        <div class="cat-art">WEEKLY / M</div>
+        <div class="cat-name">Weekly/Monthly</div>
+      </div>
+      <div class="cat-card" data-cat="voucher">
+        <div class="cat-art">VOUCHER</div>
+        <div class="cat-name">UniPin Voucher</div>
       </div>
     </div>
 
     <form id="orderForm">
-      <div class="card">
-        <div class="step-title"><span class="step-num">1</span> Select Package</div>
+      <div class="card" id="pkgSection">
+        <div class="step-head">1. Select Package</div>
         <div class="packages" id="packageGrid"></div>
       </div>
 
-      <div class="card">
-        <div class="step-title"><span class="step-num">2</span> Payment Method</div>
+      <div class="card" id="paySection">
+        <div class="step-head">2. Payment Method</div>
         <div class="methods" id="methodGrid">
           <button type="button" class="method active" data-method="bKash">bKash</button>
           <button type="button" class="method" disabled>Nagad (Soon)</button>
           <button type="button" class="method" disabled>Rocket (Soon)</button>
         </div>
-
         <div class="pay-box">
           <strong>bKash Personal — Send Money</strong>
           <div class="pay-row">
-            <span class="pay-num" id="bkashNumber">01705375131</span>
+            <span class="pay-num" id="bkashNumber">01XXXXXXXXX</span>
             <button type="button" class="copy-btn" id="copyBtn">Copy</button>
           </div>
-          <div style="color:#cbd5e1;font-size:12px;">
-            Send the exact total amount shown below, then paste your TrxID in Step 3.
-          </div>
+          <div class="hint">Send the exact total shown below, then enter TrxID.</div>
         </div>
       </div>
 
       <div class="card">
-        <div class="step-title"><span class="step-num">3</span> Player &amp; Payment Details</div>
-
+        <div class="step-head">3. Player &amp; TrxID</div>
         <label for="playerUid">Player UID</label>
         <input id="playerUid" type="text" inputmode="numeric" placeholder="e.g. 1234567890" required />
 
@@ -237,56 +467,96 @@
 
         <label for="trxId">Transaction ID (TrxID)</label>
         <input id="trxId" type="text" placeholder="e.g. 9ABC12XY34" required />
-        <div class="hint">Fake or reused TrxIDs are automatically rejected.</div>
+        <div class="hint">Fake or reused TrxIDs are rejected.</div>
       </div>
 
       <div class="card">
-        <div class="step-title"><span class="step-num">4</span> Order Summary</div>
-        <div class="summary-row"><span>Package</span><strong id="sumPkg">-</strong></div>
-        <div class="summary-row"><span>Payment</span><strong id="sumMethod">bKash</strong></div>
-        <div class="summary-total"><span>Total to Pay</span><span id="sumPrice">৳0</span></div>
+        <div class="step-head">4. Summary</div>
+        <div class="summary-line"><span>Package</span><strong id="sumPkg">-</strong></div>
+        <div class="summary-line"><span>Payment</span><strong id="sumMethod">bKash</strong></div>
+        <div class="summary-total"><span>Total</span><span id="sumPrice">৳0</span></div>
 
         <button type="submit" class="submit-btn" id="submitBtn">Submit Order</button>
         <div class="status" id="statusBox"></div>
       </div>
     </form>
+  </main>
 
-    <div class="footer">
-      Need help? <a href="https://wa.me/8801XXXXXXXXX" target="_blank" rel="noopener">Chat on WhatsApp</a>
-    </div>
-  </div>
+  <nav class="bottom-nav">
+    <a class="nav-item active" href="#top"><span>🏠</span><span>Home</span></a>
+    <a class="nav-item" href="#pkgSection"><span>💎</span><span>Packages</span></a>
+    <a class="nav-item" href="#orderForm"><span class="nav-plus">+</span><span>Order</span></a>
+    <a class="nav-item" href="#paySection"><span>💳</span><span>bKash</span></a>
+    <a class="nav-item" id="supportLink" href="https://wa.me/8801XXXXXXXXX" target="_blank" rel="noopener"><span>🎧</span><span>Support</span></a>
+  </nav>
 
   <script>
     const BACKEND_URL = 'https://kingtopup-backup.onrender.com';
-    const ORDER_ROUTE = '/api/order'; // Match your backend's app.post(...) route
+    const ORDER_ROUTE = '/api/order'; // Match your backend app.post(...) route
+    const CONTACT_NUMBER = '01XXXXXXXXX'; // Same 11-digit number for bKash & WhatsApp
 
-    const PACKAGES = [
-      { name: '25 Diamonds', price: 25 },
-      { name: '50 Diamonds', price: 45 },
-      { name: '115 Diamonds', price: 105 },
-      { name: '240 Diamonds', price: 210 },
-      { name: '610 Diamonds', price: 510 },
-      { name: 'Weekly Membership', price: 165 }
-    ];
+    const CATALOG = {
+      uid: [
+        { name: '25 Diamonds', price: 25 },
+        { name: '50 Diamonds', price: 45 },
+        { name: '115 Diamonds', price: 105 },
+        { name: '240 Diamonds', price: 210 }
+      ],
+      membership: [
+        { name: 'Weekly Lite', price: 45 },
+        { name: 'Weekly Membership', price: 165 },
+        { name: 'Monthly Membership', price: 780 }
+      ],
+      voucher: [
+        { name: 'UniPin 115 Diamonds', price: 110 },
+        { name: 'UniPin 240 Diamonds', price: 215 }
+      ]
+    };
 
-    let selectedPkg = PACKAGES[2];
+    let currentCat = 'uid';
+    let selectedPkg = CATALOG.uid[2];
     const selectedMethod = 'bKash';
 
     const packageGrid = document.getElementById('packageGrid');
     const sumPkg = document.getElementById('sumPkg');
     const sumMethod = document.getElementById('sumMethod');
     const sumPrice = document.getElementById('sumPrice');
+    const headerPrice = document.getElementById('headerPrice');
     const statusBox = document.getElementById('statusBox');
     const submitBtn = document.getElementById('submitBtn');
     const copyBtn = document.getElementById('copyBtn');
+    const bkashNumberEl = document.getElementById('bkashNumber');
+    const supportLink = document.getElementById('supportLink');
+
+    const normalizedNum = CONTACT_NUMBER.replace(/\D/g, '');
+    bkashNumberEl.textContent = CONTACT_NUMBER;
+    if (normalizedNum.startsWith('01') && normalizedNum.length === 11) {
+      supportLink.href = `https://wa.me/88${normalizedNum}`;
+    }
+
+    document.getElementById('closeNotice').addEventListener('click', () => {
+      document.getElementById('noticeBar').style.display = 'none';
+    });
+
+    document.querySelectorAll('.cat-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.cat-card').forEach((c) => c.classList.remove('active'));
+        card.classList.add('active');
+        currentCat = card.dataset.cat;
+        selectedPkg = CATALOG[currentCat][0];
+        renderPackages();
+        updateSummary();
+        document.getElementById('pkgSection').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
 
     function renderPackages() {
       packageGrid.innerHTML = '';
-      PACKAGES.forEach((pkg) => {
+      CATALOG[currentCat].forEach((pkg) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'pkg' + (pkg.name === selectedPkg.name ? ' active' : '');
-        btn.innerHTML = `<div class="pkg-name">💎 ${pkg.name}</div><div class="pkg-price">৳${pkg.price}</div>`;
+        btn.innerHTML = `<div class="pkg-name">${pkg.name}</div><div class="pkg-price">৳${pkg.price}</div>`;
         btn.addEventListener('click', () => {
           selectedPkg = pkg;
           renderPackages();
@@ -300,19 +570,15 @@
       sumPkg.textContent = selectedPkg.name;
       sumMethod.textContent = selectedMethod;
       sumPrice.textContent = `৳${selectedPkg.price}`;
+      headerPrice.textContent = `bKash ৳${selectedPkg.price}`;
     }
 
     copyBtn.addEventListener('click', async () => {
-      const num = document.getElementById('bkashNumber').textContent.trim();
+      const num = bkashNumberEl.textContent.trim();
       let copied = false;
-
       if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(num);
-          copied = true;
-        } catch (_) {}
+        try { await navigator.clipboard.writeText(num); copied = true; } catch (_) {}
       }
-
       if (!copied) {
         const temp = document.createElement('textarea');
         temp.value = num;
@@ -320,11 +586,10 @@
         temp.style.opacity = '0';
         document.body.appendChild(temp);
         temp.select();
-        copied = document.execCommand('copy');
+        try { copied = document.execCommand('copy'); } catch (_) {}
         document.body.removeChild(temp);
       }
-
-      copyBtn.textContent = copied ? 'Copied!' : 'Select manually';
+      copyBtn.textContent = copied ? 'Copied!' : 'Copy manually';
       setTimeout(() => (copyBtn.textContent = 'Copy'), 1500);
     });
 
@@ -364,14 +629,14 @@
           body: JSON.stringify(payload)
         });
 
-        if (!res.ok) {
-          throw new Error(`Server returned ${res.status}. Verify your backend route.`);
-        }
+        if (!res.ok) throw new Error(`Server returned ${res.status}. Verify your backend route.`);
 
         statusBox.className = 'status ok';
-        statusBox.textContent = '✅ Order submitted! We will verify your bKash TrxID and send your diamonds shortly.';
+        statusBox.textContent = '✅ Order submitted! We will verify your bKash TrxID shortly.';
         e.target.reset();
-        selectedPkg = PACKAGES[2];
+        currentCat = 'uid';
+        selectedPkg = CATALOG.uid[2];
+        document.querySelectorAll('.cat-card').forEach((c, i) => c.classList.toggle('active', i === 0));
         renderPackages();
         updateSummary();
       } catch (err) {
