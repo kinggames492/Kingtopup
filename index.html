@@ -363,6 +363,15 @@
       font-size: 0.8rem;
       text-align: center;
       min-height: 18px;
+      line-height: 1.35;
+    }
+    .fallback-link {
+      display: none;
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--crimson);
     }
   </style>
 </head>
@@ -405,7 +414,7 @@
       <strong>Need help with TrxID?</strong><br />
       <span style="color:var(--muted);">Active 9 AM – 11 PM daily</span>
     </div>
-    <a class="float-btn" href="https://t.me/YOUR_CHANNEL" target="_blank" rel="noopener">Support</a>
+    <a class="float-btn" id="supportLink" href="https://t.me/YOUR_CHANNEL" target="_blank" rel="noopener">Support</a>
   </div>
 
   <!-- Bottom Nav -->
@@ -453,6 +462,7 @@
 
       <button class="submit-btn" id="submitBtn" type="button" onclick="sendOrder()">Submit Order</button>
       <div class="status-msg" id="statusMsg"></div>
+      <a class="fallback-link" id="fallbackLink" href="#" target="_blank" rel="noopener">Send Order Details via Telegram Support →</a>
       <p style="font-size:0.75rem;color:var(--muted);text-align:center;margin:6px 0 0;">
         Delivery time: <strong>2–10 mins</strong> during active hours (9 AM – 11 PM).
       </p>
@@ -460,7 +470,9 @@
   </div>
 
   <script>
-    const BACKEND_URL = "https://YOUR-RENDER-APP.onrender.com/api/orders";
+    const BACKEND_URL = "https://kingtopup-backup.onrender.com/api/orders";
+    const SUPPORT_HANDLE = "YOUR_CHANNEL"; // without https://t.me/
+    const REQUEST_TIMEOUT_MS = 12000;
 
     const CARDS = [
       { id: "ff-uid", title: "ID Code TopUp", game: "Free Fire", tag: "UID • BD", idLabel: "Free Fire Player UID", placeholder: "e.g. 1234567890",
@@ -474,12 +486,19 @@
       { id: "pubg", title: "PUBG UC", game: "PUBG Mobile", tag: "UID", idLabel: "PUBG Player ID", placeholder: "Enter numeric ID",
         packs: [{ n: "60 UC", p: 125 }, { n: "325 UC", p: 620 }] },
       { id: "bloodstrike", title: "Blood Strike Gold", game: "Blood Strike", tag: "UID", idLabel: "Blood Strike Player ID", placeholder: "Enter Player ID",
-        packs: [{ n: "100 Gold", p: 120 }, { n: "300 Gold", p: 350 }] }
+        packs: [{ n: "100 Gold", p: 120 }, { n: "300 Gold", p: 350 }] },
+      { id: "fc-mobile", title: "FC Points", game: "FC Mobile", tag: "UID • SILVER", idLabel: "FC Mobile UID", placeholder: "Enter your FC Mobile UID",
+        packs: [{ n: "40 FC Points", p: 65 }, { n: "100 FC Points", p: 130 }, { n: "520 FC Points", p: 620 }, { n: "1070 FC Points", p: 1250 }] },
+      { id: "efootball", title: "eFootball Coins", game: "eFootball", tag: "KONAMI ID", idLabel: "Konami ID / Player ID", placeholder: "Enter ID or email for coin top-up",
+        packs: [{ n: "130 Coins", p: 145 }, { n: "300 Coins", p: 320 }, { n: "550 Coins", p: 580 }, { n: "1040 Coins", p: 1090 }] }
     ];
 
     let currentCard = null;
     let currentPack = null;
     let isSubmitting = false;
+
+    const supportUrl = `https://t.me/${SUPPORT_HANDLE}`;
+    document.getElementById("supportLink").href = supportUrl;
 
     const grid = document.getElementById("cardGrid");
     CARDS.forEach((c) => {
@@ -503,8 +522,7 @@
         return;
       }
       if (section === "support") {
-        const supportLink = document.querySelector(".float-btn")?.href;
-        if (supportLink) window.open(supportLink, "_blank", "noopener");
+        window.open(supportUrl, "_blank", "noopener");
         return;
       }
       openDefaultGame();
@@ -520,6 +538,7 @@
       playerInput.value = "";
       document.getElementById("trxInput").value = "";
       document.getElementById("methodSelect").selectedIndex = 0;
+      hideFallback();
       setStatus("", "");
       renderPacks();
       document.getElementById("overlay").classList.add("open");
@@ -540,6 +559,19 @@
       const el = document.getElementById("statusMsg");
       el.textContent = text;
       el.style.color = color || "var(--muted)";
+    }
+
+    function showFallback(payload) {
+      const link = document.getElementById("fallbackLink");
+      const text = encodeURIComponent(
+        `King Topup Order\nGame: ${payload.game} (${payload.card})\nPack: ${payload.pack} - ৳${payload.price}\nPlayer ID: ${payload.playerId}\nMethod: ${payload.method}\nTrxID: ${payload.trxId}`
+      );
+      link.href = `${supportUrl}?text=${text}`;
+      link.style.display = "block";
+    }
+
+    function hideFallback() {
+      document.getElementById("fallbackLink").style.display = "none";
     }
 
     function renderPacks() {
@@ -580,6 +612,21 @@
       setTimeout(() => (btn.textContent = prev), 1400);
     }
 
+    async function postWithTimeout(url, payload, timeoutMs) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function sendOrder() {
       if (isSubmitting || !currentCard || !currentPack) return;
       const playerId = document.getElementById("playerInput").value.trim();
@@ -590,9 +637,30 @@
         setStatus("Nagad is coming soon. Please use bKash for now.", "#b91c1c");
         return;
       }
-
       if (!playerId || !trxId) {
         setStatus("Please enter both Player ID/Username and TrxID.", "#b91c1c");
+        return;
+      }
+
+      const payload = {
+        store: "King Topup",
+        game: currentCard.game,
+        card: currentCard.title,
+        pack: currentPack.n,
+        price: currentPack.p,
+        playerId,
+        method,
+        trxId
+      };
+
+      const isPlaceholderUrl =
+        !BACKEND_URL ||
+        BACKEND_URL.includes("YOUR-RENDER-APP") ||
+        !BACKEND_URL.startsWith("https://");
+
+      if (isPlaceholderUrl) {
+        setStatus("Backend URL isn't configured yet. Send your order via Telegram below.", "#b91c1c");
+        showFallback(payload);
         return;
       }
 
@@ -600,31 +668,28 @@
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
       btn.textContent = "Submitting...";
-      setStatus("", "");
+      hideFallback();
+      setStatus("Sending order to server...", "var(--muted)");
 
       try {
-        const res = await fetch(BACKEND_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            store: "King Topup",
-            game: currentCard.game,
-            card: currentCard.title,
-            pack: currentPack.n,
-            price: currentPack.p,
-            playerId,
-            method,
-            trxId
-          })
-        });
+        let res = await postWithTimeout(BACKEND_URL, payload, REQUEST_TIMEOUT_MS);
+        if (!res.ok && res.status >= 500) {
+          setStatus("Server waking up, retrying...", "var(--muted)");
+          res = await postWithTimeout(BACKEND_URL, payload, REQUEST_TIMEOUT_MS);
+        }
         if (res.ok) {
           setStatus("Order submitted! Delivery in 2–10 mins during active hours.", "#15803d");
           setTimeout(() => closeSheet(), 1200);
         } else {
-          setStatus("Server error. Please check your Render backend.", "#b91c1c");
+          setStatus(`Backend returned HTTP ${res.status}. Check your Render route.`, "#b91c1c");
+          showFallback(payload);
         }
-      } catch {
-        setStatus("Network error. Verify BACKEND_URL.", "#b91c1c");
+      } catch (err) {
+        const reason = err && err.name === "AbortError"
+          ? "Request timed out (Render may be sleeping)."
+          : "Network/CORS error reaching Render backend.";
+        setStatus(`${reason} Use Telegram below or verify BACKEND_URL.`, "#b91c1c");
+        showFallback(payload);
       } finally {
         isSubmitting = false;
         btn.disabled = false;
