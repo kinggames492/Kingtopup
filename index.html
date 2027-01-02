@@ -3,649 +3,638 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KINGTOPUP — Free Fire Top-Up</title>
-  <meta name="google-site-verification" content="K_Yna7YojbmZJUJ_W1GFhMCBacamjDmpwMu5XWqPC1c" />
+  <title>King Topup — BD Game Top-Up Store</title>
   <style>
     :root {
-      --red: #990f24;
-      --red-dark: #6e0818;
-      --red-soft: #fde8ec;
       --bg: #f4f5f7;
-      --card: #ffffff;
-      --text: #18181b;
+      --surface: #ffffff;
+      --crimson: #9f1239;
+      --crimson-dark: #881337;
+      --text: #111827;
       --muted: #6b7280;
       --border: #e5e7eb;
-      --bkash: #e2136e;
+      --banner-bg: #14070b;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    html { scroll-behavior: smooth; }
-
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
+      margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 136px;
     }
 
+    /* Top Header */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: #fff;
+      z-index: 40;
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-
-    .logo {
+    .brand {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-weight: 900;
-      font-size: 19px;
-      color: var(--red);
-      letter-spacing: 0.3px;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.4px;
+      color: var(--crimson);
     }
-
-    .logo-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: var(--red);
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--crimson);
       color: #fff;
       display: grid;
       place-items: center;
-      font-size: 15px;
+      font-size: 0.85rem;
     }
-
     .wallet-pill {
-      background: var(--red);
+      background: var(--crimson);
       color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
+      border: none;
       border-radius: 999px;
-      text-decoration: none;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .container {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 12px;
-    }
+    .container { max-width: 640px; margin: 0 auto; padding: 10px 12px; }
 
+    /* Notice Bar */
     .notice {
       display: flex;
       align-items: center;
-      background: #fff;
+      gap: 8px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       overflow: hidden;
-      margin-bottom: 12px;
-      font-size: 12px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
     }
-
     .notice-tag {
-      background: var(--red);
+      background: var(--crimson);
       color: #fff;
-      font-weight: 800;
-      padding: 9px 12px;
+      font-weight: 700;
+      padding: 8px 10px;
       white-space: nowrap;
     }
-
-    .notice-text {
-      flex: 1;
-      padding: 8px 10px;
-      color: #374151;
-      font-weight: 500;
-    }
-
-    .notice-x {
+    .notice-text { flex: 1; padding: 6px 4px; color: var(--text); }
+    .notice-close {
       background: none;
       border: none;
-      padding: 0 12px;
-      font-size: 16px;
       color: var(--muted);
+      font-size: 1.1rem;
+      padding: 0 10px;
       cursor: pointer;
     }
 
-    .banner {
-      background: linear-gradient(120deg, #1b0509 0%, #5c0916 55%, #990f24 100%);
+    /* Promo / Support Banner */
+    .promo-banner {
+      background: radial-gradient(circle at 80% 30%, #7f1d1d, var(--banner-bg) 70%);
       color: #fff;
-      border-radius: 14px;
-      padding: 18px 16px;
-      margin-bottom: 10px;
-      border: 1px solid rgba(153, 15, 36, 0.25);
-    }
-
-    .banner-kicker {
-      display: inline-block;
-      background: rgba(255,255,255,0.14);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-bottom: 8px;
-    }
-
-    .banner h2 { font-size: 20px; font-weight: 900; line-height: 1.2; }
-    .banner p { font-size: 12px; color: #fecdd3; margin-top: 6px; line-height: 1.45; }
-
-    .banner-link {
-      display: inline-block;
-      margin-top: 10px;
-      background: #fff;
-      color: var(--red);
-      font-weight: 800;
-      font-size: 12px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      text-decoration: none;
-    }
-
-    .dots {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid #4c0519;
       margin-bottom: 14px;
     }
-    .dots span { width: 14px; height: 4px; border-radius: 999px; background: #d1d5db; }
-    .dots span.active { background: var(--red); width: 22px; }
+    .promo-pill {
+      display: inline-block;
+      background: var(--crimson);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .promo-banner h2 { margin: 0 0 4px; font-size: 1.1rem; }
+    .promo-banner p { margin: 0 0 10px; font-size: 0.82rem; color: #fecdd3; }
+    .promo-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.76rem;
+    }
+    .promo-chip {
+      background: rgba(255,255,255,0.12);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
 
-    .sec-title {
+    /* Section Title */
+    .section-title {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 16px;
-      font-weight: 900;
-      margin: 14px 0 10px;
-      color: var(--text);
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin: 6px 0 10px;
+      text-transform: uppercase;
     }
-    .sec-title::before {
+    .section-title::before {
       content: "";
       width: 4px;
-      height: 18px;
-      border-radius: 4px;
-      background: var(--red);
+      height: 16px;
+      background: var(--crimson);
+      border-radius: 2px;
     }
 
-    .cats {
+    /* 3-Column Card Grid */
+    .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 14px;
     }
-
-    .cat-card {
-      background: var(--card);
+    .item-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       cursor: pointer;
-      text-align: center;
-      transition: 0.15s ease;
+      transition: transform 0.12s, border-color 0.12s;
     }
-
-    .cat-card.active {
-      border-color: var(--red);
-      box-shadow: 0 0 0 2px rgba(153, 15, 36, 0.18);
-    }
-
-    .cat-art {
-      height: 86px;
-      display: grid;
-      place-items: center;
+    .item-card:hover { transform: translateY(-2px); border-color: var(--crimson); }
+    .item-art {
+      aspect-ratio: 1 / 1.05;
+      background: linear-gradient(160deg, #450a0a, #180508);
       color: #fff;
-      font-weight: 900;
-      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
       padding: 8px;
-      background: radial-gradient(circle at top, #b91c1c, #3b0712);
+      font-weight: 800;
+      font-size: 0.8rem;
+      line-height: 1.15;
+    }
+    .item-art span {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.65rem;
+      color: #fda4af;
+      font-weight: 600;
+    }
+    .item-label {
+      padding: 7px 6px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .cat-name {
-      padding: 8px 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: #1f2937;
-    }
-
-    .card {
-      background: var(--card);
+    /* Floating Support / Delivery Toast */
+    .float-bar {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 66px;
+      z-index: 35;
+      max-width: 620px;
+      margin: 0 auto;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .step-head {
-      font-size: 14px;
-      font-weight: 800;
-      margin-bottom: 10px;
-      color: var(--red);
-    }
-
-    .packages {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .pkg {
-      border: 1.5px solid var(--border);
-      background: #fafafa;
-      border-radius: 10px;
-      padding: 11px;
-      text-align: left;
-      cursor: pointer;
-      transition: 0.12s ease;
-    }
-
-    .pkg.active {
-      border-color: var(--red);
-      background: var(--red-soft);
-    }
-
-    .pkg-name { font-size: 13px; font-weight: 800; color: #111827; }
-    .pkg-price { font-size: 13px; font-weight: 900; color: var(--red); margin-top: 3px; }
-
-    .methods {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .method {
-      padding: 10px 6px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .method.active {
-      border-color: var(--bkash);
-      background: #fdf2f8;
-      color: var(--bkash);
-    }
-
-    .method:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .pay-box {
-      background: #fdf2f8;
-      border: 1px solid #fbcfe8;
-      border-radius: 10px;
-      padding: 11px;
-      font-size: 12px;
-    }
-
-    .pay-row {
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 6px 0;
+      gap: 10px;
+      font-size: 0.78rem;
     }
-
-    .pay-num { font-size: 17px; font-weight: 900; color: #111827; }
-
-    .copy-btn {
-      background: var(--bkash);
+    .float-btn {
+      background: var(--crimson);
       color: #fff;
       border: none;
-      border-radius: 7px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
-    label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin: 10px 0 5px; }
-    label:first-of-type { margin-top: 0; }
-
-    input {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid #d1d5db;
-      font-size: 14px;
-      outline: none;
-      background: #fff;
-    }
-
-    input:focus { border-color: var(--red); }
-
-    .hint { font-size: 11px; color: var(--muted); margin-top: 5px; }
-
-    .summary-line { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; color: #4b5563; }
-    .summary-total {
-      display: flex;
-      justify-content: space-between;
-      border-top: 1px dashed var(--border);
-      padding-top: 9px;
-      margin-top: 6px;
-      font-size: 15px;
-      font-weight: 900;
-    }
-    .summary-total span:last-child { color: var(--red); }
-
-    .submit-btn {
-      width: 100%;
-      margin-top: 12px;
-      padding: 13px;
-      border: none;
-      border-radius: 11px;
-      background: var(--red);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
-    .status { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 12px; display: none; }
-    .status.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-    .status.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-
+    /* Bottom Nav */
     .bottom-nav {
       position: fixed;
-      bottom: 0;
       left: 0;
       right: 0;
-      background: #fff;
+      bottom: 0;
+      z-index: 40;
+      background: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px 10px;
-      z-index: 40;
+      padding: 6px 0;
+      font-size: 0.68rem;
+      color: var(--muted);
     }
-
     .nav-item {
-      text-decoration: none;
-      color: #6b7280;
-      font-size: 10px;
-      font-weight: 700;
+      background: none;
+      border: none;
+      color: inherit;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
+      cursor: pointer;
+      font-size: inherit;
     }
-
-    .nav-item.active { color: var(--red); }
-
+    .nav-item.active { color: var(--crimson); font-weight: 700; }
     .nav-plus {
-      width: 38px;
-      height: 38px;
-      margin: -16px auto 0;
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
-      background: var(--red);
+      background: var(--crimson);
       color: #fff;
-      font-size: 22px;
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 14px rgba(153, 15, 36, 0.35);
+      font-size: 1.2rem;
+      margin-top: -12px;
+      box-shadow: 0 4px 10px rgba(159,18,57,0.35);
+    }
+
+    /* Checkout Modal (Reveals Send Money Info on Click) */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0,0,0,0.65);
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .overlay.open { display: flex; }
+    .sheet {
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 16px;
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .pkg-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .pkg {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px;
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+    .pkg.active { border-color: var(--crimson); background: #fff1f2; }
+    .pkg strong { display: block; color: var(--crimson); font-size: 0.9rem; }
+    .send-money-box {
+      background: #fff1f2;
+      border: 1px dashed var(--crimson);
+      border-radius: 10px;
+      padding: 11px;
+      margin: 10px 0;
+      font-size: 0.84rem;
+    }
+    .copy-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .copy-btn {
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn.soon {
+      background: #9ca3af;
+      cursor: default;
+    }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin: 8px 0 3px; }
+    input, select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: var(--surface);
+      color: var(--text);
+    }
+    .submit-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      text-align: center;
+      min-height: 18px;
     }
   </style>
 </head>
 <body>
-  <header class="topbar" id="top">
-    <div class="logo">
-      <div class="logo-badge">K</div>
-      <span>KINGTOPUP</span>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">👑</div>
+      <span>KING TOPUP</span>
     </div>
-    <a class="wallet-pill" id="headerPrice" href="#orderForm">bKash ৳105</a>
+    <button class="wallet-pill" type="button" onclick="openDefaultGame()">৳0 Order</button>
   </header>
 
   <main class="container">
+    <!-- Notice / Exact Delivery Time -->
     <div class="notice" id="noticeBar">
       <div class="notice-tag">● NOTICE</div>
-      <div class="notice-text">Manual UID top-up open. Send exact bKash amount &amp; submit TrxID.</div>
-      <button type="button" class="notice-x" id="closeNotice" aria-label="Close notice">×</button>
+      <div class="notice-text">Delivery: <strong>2–10 mins</strong> • Active: <strong>9 AM – 11 PM</strong></div>
+      <button class="notice-close" type="button" aria-label="Dismiss notice" onclick="document.getElementById('noticeBar').remove()">&times;</button>
     </div>
 
-    <section class="banner">
-      <div class="banner-kicker">FAST BD SERVER</div>
-      <h2>FREE FIRE TOP-UP</h2>
-      <p>Select a category below, send via bKash Send Money, and paste your TrxID for verification.</p>
-      <a class="banner-link" href="#orderForm">Order Now</a>
+    <!-- Support / Delivery Banner -->
+    <section class="promo-banner">
+      <div class="promo-pill">KING TOPUP • BD</div>
+      <h2>Manual &amp; Verified Delivery</h2>
+      <p>Pick any game card below to see Player ID rules and bKash Send Money details.</p>
+      <div class="promo-meta">
+        <span class="promo-chip">⏱ 2–10 Min Delivery</span>
+        <span class="promo-chip">🕘 9:00 AM – 11:00 PM</span>
+      </div>
     </section>
 
-    <div class="dots">
-      <span class="active"></span><span></span><span></span><span></span>
-    </div>
-
-    <div class="sec-title">TOPUP</div>
-    <div class="cats" id="catGrid">
-      <div class="cat-card active" data-cat="uid">
-        <div class="cat-art">UID TOPUP</div>
-        <div class="cat-name">ID Code TopUp</div>
-      </div>
-      <div class="cat-card" data-cat="membership">
-        <div class="cat-art">WEEKLY / M</div>
-        <div class="cat-name">Weekly/Monthly</div>
-      </div>
-      <div class="cat-card" data-cat="voucher">
-        <div class="cat-art">VOUCHER</div>
-        <div class="cat-name">UniPin Voucher</div>
-      </div>
-    </div>
-
-    <form id="orderForm">
-      <div class="card" id="pkgSection">
-        <div class="step-head">1. Select Package</div>
-        <div class="packages" id="packageGrid"></div>
-      </div>
-
-      <div class="card" id="paySection">
-        <div class="step-head">2. Payment Method</div>
-        <div class="methods" id="methodGrid">
-          <button type="button" class="method active" data-method="bKash">bKash</button>
-          <button type="button" class="method" disabled>Nagad (Soon)</button>
-          <button type="button" class="method" disabled>Rocket (Soon)</button>
-        </div>
-        <div class="pay-box">
-          <strong>bKash Personal — Send Money</strong>
-          <div class="pay-row">
-            <span class="pay-num" id="bkashNumber">01XXXXXXXXX</span>
-            <button type="button" class="copy-btn" id="copyBtn">Copy</button>
-          </div>
-          <div class="hint">Send the exact total shown below, then enter TrxID.</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="step-head">3. Player &amp; TrxID</div>
-        <label for="playerUid">Player UID</label>
-        <input id="playerUid" type="text" inputmode="numeric" placeholder="e.g. 1234567890" required />
-
-        <label for="senderNumber">Sender bKash Number (optional)</label>
-        <input id="senderNumber" type="tel" placeholder="01XXXXXXXXX" />
-
-        <label for="trxId">Transaction ID (TrxID)</label>
-        <input id="trxId" type="text" placeholder="e.g. 9ABC12XY34" required />
-        <div class="hint">Fake or reused TrxIDs are rejected.</div>
-      </div>
-
-      <div class="card">
-        <div class="step-head">4. Summary</div>
-        <div class="summary-line"><span>Package</span><strong id="sumPkg">-</strong></div>
-        <div class="summary-line"><span>Payment</span><strong id="sumMethod">bKash</strong></div>
-        <div class="summary-total"><span>Total</span><span id="sumPrice">৳0</span></div>
-
-        <button type="submit" class="submit-btn" id="submitBtn">Submit Order</button>
-        <div class="status" id="statusBox"></div>
-      </div>
-    </form>
+    <div class="section-title">Topup</div>
+    <div class="grid-3" id="cardGrid"></div>
   </main>
 
-  <nav class="bottom-nav">
-    <a class="nav-item active" href="#top"><span>🏠</span><span>Home</span></a>
-    <a class="nav-item" href="#pkgSection"><span>💎</span><span>Packages</span></a>
-    <a class="nav-item" href="#orderForm"><span class="nav-plus">+</span><span>Order</span></a>
-    <a class="nav-item" href="#paySection"><span>💳</span><span>bKash</span></a>
-    <a class="nav-item" href="#paySection"><span>🎧</span><span>Help</span></a>
+  <!-- Floating Support Strip -->
+  <div class="float-bar">
+    <div>
+      <strong>Need help with TrxID?</strong><br />
+      <span style="color:var(--muted);">Active 9 AM – 11 PM daily</span>
+    </div>
+    <a class="float-btn" href="https://t.me/YOUR_CHANNEL" target="_blank" rel="noopener">Support</a>
+  </div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav" aria-label="Primary navigation">
+    <button class="nav-item active" data-nav="home" type="button" onclick="handleNav('home', this)"><span>🏠</span><span>Home</span></button>
+    <button class="nav-item" data-nav="orders" type="button" onclick="handleNav('orders', this)"><span>🛍️</span><span>Orders</span></button>
+    <button class="nav-item" data-nav="quick" type="button" onclick="handleNav('quick', this)"><span class="nav-plus">+</span></button>
+    <button class="nav-item" data-nav="packs" type="button" onclick="handleNav('packs', this)"><span>🎟️</span><span>Packs</span></button>
+    <button class="nav-item" data-nav="support" type="button" onclick="handleNav('support', this)"><span>👤</span><span>Support</span></button>
   </nav>
 
+  <!-- Popup Checkout (Only appears after clicking a card) -->
+  <div class="overlay" id="overlay" onclick="handleBackdropClick(event)">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <h3 id="sheetTitle" style="margin:0;">King Topup</h3>
+        <button type="button" aria-label="Close checkout" onclick="closeSheet()" style="border:none;background:none;font-size:1.5rem;cursor:pointer;color:var(--text);">&times;</button>
+      </div>
+
+      <div class="pkg-list" id="pkgList"></div>
+
+      <label id="playerLabel" for="playerInput">Player UID</label>
+      <input type="text" id="playerInput" placeholder="Enter UID or Username" autocomplete="off" />
+
+      <div class="send-money-box">
+        <strong>Send Money (Personal) — Exact Amount: <span id="payAmount">৳0</span></strong>
+        <div class="copy-row">
+          <span>bKash: <strong id="bkashVal">01705375131</strong></span>
+          <button class="copy-btn" type="button" onclick="copyVal('bkashVal', this)">Copy</button>
+        </div>
+        <div class="copy-row">
+          <span>Nagad: <strong style="color:var(--muted);">Coming Soon</strong></span>
+          <span class="copy-btn soon">Soon</span>
+        </div>
+      </div>
+
+      <label for="methodSelect">Payment Method</label>
+      <select id="methodSelect">
+        <option value="bKash">bKash</option>
+        <option value="Nagad" disabled>Nagad (Coming Soon)</option>
+      </select>
+
+      <label for="trxInput">Transaction ID (TrxID)</label>
+      <input type="text" id="trxInput" placeholder="Paste TrxID after sending money" autocomplete="off" />
+
+      <button class="submit-btn" id="submitBtn" type="button" onclick="sendOrder()">Submit Order</button>
+      <div class="status-msg" id="statusMsg"></div>
+      <p style="font-size:0.75rem;color:var(--muted);text-align:center;margin:6px 0 0;">
+        Delivery time: <strong>2–10 mins</strong> during active hours (9 AM – 11 PM).
+      </p>
+    </div>
+  </div>
+
   <script>
-    const BACKEND_URL = 'https://kingtopup-backup.onrender.com';
-    const ORDER_ROUTE = '/api/order'; // Match your backend app.post(...) route
-    const BKASH_NUMBER = '01705375131'; // Put your 11-digit bKash number here
+    const BACKEND_URL = "https://YOUR-RENDER-APP.onrender.com/api/orders";
 
-    const CATALOG = {
-      uid: [
-        { name: '25 Diamonds', price: 25 },
-        { name: '50 Diamonds', price: 45 },
-        { name: '115 Diamonds', price: 105 },
-        { name: '240 Diamonds', price: 210 }
-      ],
-      membership: [
-        { name: 'Weekly Lite', price: 45 },
-        { name: 'Weekly Membership', price: 165 },
-        { name: 'Monthly Membership', price: 780 }
-      ],
-      voucher: [
-        { name: 'UniPin 115 Diamonds', price: 110 },
-        { name: 'UniPin 240 Diamonds', price: 215 }
-      ]
-    };
+    const CARDS = [
+      { id: "ff-uid", title: "ID Code TopUp", game: "Free Fire", tag: "UID • BD", idLabel: "Free Fire Player UID", placeholder: "e.g. 1234567890",
+        packs: [{ n: "25 Diamonds", p: 25 }, { n: "115 Diamonds", p: 85 }, { n: "240 Diamonds", p: 175 }, { n: "560 Diamonds", p: 410 }] },
+      { id: "ff-mem", title: "Weekly / Monthly", game: "Free Fire", tag: "MEMBERSHIP", idLabel: "Free Fire Player UID", placeholder: "e.g. 1234567890",
+        packs: [{ n: "Weekly Lite", p: 45 }, { n: "Weekly", p: 165 }, { n: "Monthly", p: 790 }] },
+      { id: "ff-voucher", title: "UniPin Voucher", game: "Free Fire", tag: "CODE", idLabel: "WhatsApp / Email for Code", placeholder: "Enter WhatsApp or email",
+        packs: [{ n: "100 Voucher", p: 95 }, { n: "310 Voucher", p: 270 }] },
+      { id: "roblox", title: "Roblox Robux", game: "Roblox", tag: "USERNAME", idLabel: "Roblox Username", placeholder: "Enter exact username",
+        packs: [{ n: "80 Robux", p: 140 }, { n: "400 Robux", p: 650 }, { n: "800 Robux", p: 1280 }] },
+      { id: "pubg", title: "PUBG UC", game: "PUBG Mobile", tag: "UID", idLabel: "PUBG Player ID", placeholder: "Enter numeric ID",
+        packs: [{ n: "60 UC", p: 125 }, { n: "325 UC", p: 620 }] },
+      { id: "bloodstrike", title: "Blood Strike Gold", game: "Blood Strike", tag: "UID", idLabel: "Blood Strike Player ID", placeholder: "Enter Player ID",
+        packs: [{ n: "100 Gold", p: 120 }, { n: "300 Gold", p: 350 }] }
+    ];
 
-    let currentCat = 'uid';
-    let selectedPkg = CATALOG.uid[2];
-    const selectedMethod = 'bKash';
+    let currentCard = null;
+    let currentPack = null;
+    let isSubmitting = false;
 
-    const packageGrid = document.getElementById('packageGrid');
-    const sumPkg = document.getElementById('sumPkg');
-    const sumMethod = document.getElementById('sumMethod');
-    const sumPrice = document.getElementById('sumPrice');
-    const headerPrice = document.getElementById('headerPrice');
-    const statusBox = document.getElementById('statusBox');
-    const submitBtn = document.getElementById('submitBtn');
-    const copyBtn = document.getElementById('copyBtn');
-    const bkashNumberEl = document.getElementById('bkashNumber');
-
-    bkashNumberEl.textContent = BKASH_NUMBER;
-
-    document.getElementById('closeNotice').addEventListener('click', () => {
-      document.getElementById('noticeBar').style.display = 'none';
+    const grid = document.getElementById("cardGrid");
+    CARDS.forEach((c) => {
+      const el = document.createElement("div");
+      el.className = "item-card";
+      el.innerHTML = `<div class="item-art">${c.game}<span>${c.tag}</span></div><div class="item-label">${c.title}</div>`;
+      el.onclick = () => openSheet(c);
+      grid.appendChild(el);
     });
 
-    document.querySelectorAll('.cat-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        document.querySelectorAll('.cat-card').forEach((c) => c.classList.remove('active'));
-        card.classList.add('active');
-        currentCat = card.dataset.cat;
-        selectedPkg = CATALOG[currentCat][0];
-        renderPackages();
-        updateSummary();
-        document.getElementById('pkgSection').scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-
-    function renderPackages() {
-      packageGrid.innerHTML = '';
-      CATALOG[currentCat].forEach((pkg) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'pkg' + (pkg.name === selectedPkg.name ? ' active' : '');
-        btn.innerHTML = `<div class="pkg-name">${pkg.name}</div><div class="pkg-price">৳${pkg.price}</div>`;
-        btn.addEventListener('click', () => {
-          selectedPkg = pkg;
-          renderPackages();
-          updateSummary();
-        });
-        packageGrid.appendChild(btn);
-      });
+    function setActiveNav(btn) {
+      document.querySelectorAll(".nav-item").forEach((el) => el.classList.remove("active"));
+      if (btn) btn.classList.add("active");
     }
 
-    function updateSummary() {
-      sumPkg.textContent = selectedPkg.name;
-      sumMethod.textContent = selectedMethod;
-      sumPrice.textContent = `৳${selectedPkg.price}`;
-      headerPrice.textContent = `bKash ৳${selectedPkg.price}`;
+    function handleNav(section, btn) {
+      setActiveNav(btn);
+      if (section === "home") {
+        closeSheet();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      if (section === "support") {
+        const supportLink = document.querySelector(".float-btn")?.href;
+        if (supportLink) window.open(supportLink, "_blank", "noopener");
+        return;
+      }
+      openDefaultGame();
     }
 
-    copyBtn.addEventListener('click', async () => {
-      const num = bkashNumberEl.textContent.trim();
+    function openSheet(card) {
+      currentCard = card;
+      currentPack = card.packs[0];
+      document.getElementById("sheetTitle").textContent = `King Topup — ${card.game}`;
+      const playerInput = document.getElementById("playerInput");
+      document.getElementById("playerLabel").textContent = card.idLabel;
+      playerInput.placeholder = card.placeholder || "Enter UID or Username";
+      playerInput.value = "";
+      document.getElementById("trxInput").value = "";
+      document.getElementById("methodSelect").selectedIndex = 0;
+      setStatus("", "");
+      renderPacks();
+      document.getElementById("overlay").classList.add("open");
+    }
+
+    function openDefaultGame() { openSheet(CARDS[0]); }
+    function closeSheet() {
+      document.getElementById("overlay").classList.remove("open");
+      const homeBtn = document.querySelector('.nav-item[data-nav="home"]');
+      setActiveNav(homeBtn);
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === "overlay") closeSheet();
+    }
+
+    function setStatus(text, color) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = text;
+      el.style.color = color || "var(--muted)";
+    }
+
+    function renderPacks() {
+      const box = document.getElementById("pkgList");
+      box.innerHTML = "";
+      currentCard.packs.forEach((pk) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pkg" + (pk === currentPack ? " active" : "");
+        btn.innerHTML = `<span>${pk.n}</span><strong>৳${pk.p}</strong>`;
+        btn.onclick = () => { currentPack = pk; renderPacks(); };
+        box.appendChild(btn);
+      });
+      document.getElementById("payAmount").textContent = `৳${currentPack.p}`;
+    }
+
+    async function copyVal(id, btn) {
+      const text = document.getElementById(id).textContent;
       let copied = false;
-      if (navigator.clipboard && window.isSecureContext) {
-        try { await navigator.clipboard.writeText(num); copied = true; } catch (_) {}
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        }
+      } catch {
+        copied = false;
       }
       if (!copied) {
-        const temp = document.createElement('textarea');
-        temp.value = num;
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
+        const temp = document.createElement("textarea");
+        temp.value = text;
         document.body.appendChild(temp);
         temp.select();
-        try { copied = document.execCommand('copy'); } catch (_) {}
+        copied = document.execCommand("copy");
         document.body.removeChild(temp);
       }
-      copyBtn.textContent = copied ? 'Copied!' : 'Copy manually';
-      setTimeout(() => (copyBtn.textContent = 'Copy'), 1500);
-    });
+      const prev = btn.textContent;
+      btn.textContent = copied ? "Copied" : "Select";
+      setTimeout(() => (btn.textContent = prev), 1400);
+    }
 
-    document.getElementById('orderForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      statusBox.className = 'status';
-      statusBox.style.display = 'none';
+    async function sendOrder() {
+      if (isSubmitting || !currentCard || !currentPack) return;
+      const playerId = document.getElementById("playerInput").value.trim();
+      const trxId = document.getElementById("trxInput").value.trim();
+      const method = document.getElementById("methodSelect").value;
 
-      const uid = document.getElementById('playerUid').value.trim();
-      const senderNumber = document.getElementById('senderNumber').value.trim();
-      const trxId = document.getElementById('trxId').value.trim();
-
-      if (!uid || !trxId) {
-        statusBox.className = 'status err';
-        statusBox.textContent = '❌ Please enter both Player UID and TrxID.';
+      if (method !== "bKash") {
+        setStatus("Nagad is coming soon. Please use bKash for now.", "#b91c1c");
         return;
       }
 
-      const payload = {
-        package: selectedPkg.name,
-        price: selectedPkg.price,
-        method: selectedMethod,
-        uid,
-        senderNumber,
-        trxId
-      };
+      if (!playerId || !trxId) {
+        setStatus("Please enter both Player ID/Username and TrxID.", "#b91c1c");
+        return;
+      }
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Submitting...';
+      isSubmitting = true;
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+      setStatus("", "");
 
       try {
-        const base = BACKEND_URL.replace(/\/+$/, '');
-        const route = ORDER_ROUTE.startsWith('/') ? ORDER_ROUTE : `/${ORDER_ROUTE}`;
-        const res = await fetch(`${base}${route}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+        const res = await fetch(BACKEND_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            store: "King Topup",
+            game: currentCard.game,
+            card: currentCard.title,
+            pack: currentPack.n,
+            price: currentPack.p,
+            playerId,
+            method,
+            trxId
+          })
         });
-
-        if (!res.ok) throw new Error(`Server returned ${res.status}. Verify your backend route.`);
-
-        statusBox.className = 'status ok';
-        statusBox.textContent = '✅ Order submitted! We will verify your bKash TrxID shortly.';
-        e.target.reset();
-        currentCat = 'uid';
-        selectedPkg = CATALOG.uid[2];
-        document.querySelectorAll('.cat-card').forEach((c, i) => c.classList.toggle('active', i === 0));
-        renderPackages();
-        updateSummary();
-      } catch (err) {
-        statusBox.className = 'status err';
-        statusBox.textContent = '❌ Could not submit order: ' + err.message;
+        if (res.ok) {
+          setStatus("Order submitted! Delivery in 2–10 mins during active hours.", "#15803d");
+          setTimeout(() => closeSheet(), 1200);
+        } else {
+          setStatus("Server error. Please check your Render backend.", "#b91c1c");
+        }
+      } catch {
+        setStatus("Network error. Verify BACKEND_URL.", "#b91c1c");
       } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Submit Order';
+        isSubmitting = false;
+        btn.disabled = false;
+        btn.textContent = "Submit Order";
       }
-    });
+    }
 
-    renderPackages();
-    updateSummary();
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeSheet();
+    });
   </script>
 </body>
 </html>
