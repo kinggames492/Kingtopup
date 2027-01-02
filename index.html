@@ -386,10 +386,10 @@
   </header>
 
   <main class="container">
-    <!-- Notice / Exact Delivery Time -->
+    <!-- Notice / Active Hours -->
     <div class="notice" id="noticeBar">
       <div class="notice-tag">● NOTICE</div>
-      <div class="notice-text">Delivery: <strong>2–10 mins</strong> • Active: <strong>9 AM – 11 PM</strong></div>
+      <div class="notice-text">Active: <strong>11:30 AM – 12:10 AM</strong> &amp; <strong>6 PM – 10 PM</strong></div>
       <button class="notice-close" type="button" aria-label="Dismiss notice" onclick="document.getElementById('noticeBar').remove()">&times;</button>
     </div>
 
@@ -399,8 +399,8 @@
       <h2>Manual &amp; Verified Delivery</h2>
       <p>Pick any game card below to see Player ID rules and bKash Send Money details.</p>
       <div class="promo-meta">
-        <span class="promo-chip">⏱ 2–10 Min Delivery</span>
-        <span class="promo-chip">🕘 9:00 AM – 11:00 PM</span>
+        <span class="promo-chip">🕚 11:30 AM – 12:10 AM</span>
+        <span class="promo-chip">🕕 6 PM – 10 PM</span>
       </div>
     </section>
 
@@ -412,7 +412,7 @@
   <div class="float-bar">
     <div>
       <strong>Need help with TrxID?</strong><br />
-      <span style="color:var(--muted);">Active 9 AM – 11 PM daily</span>
+      <span style="color:var(--muted);">Active 11:30 AM–12:10 AM &amp; 6–10 PM</span>
     </div>
     <a class="float-btn" id="supportLink" href="https://t.me/YOUR_CHANNEL" target="_blank" rel="noopener">Support</a>
   </div>
@@ -464,7 +464,7 @@
       <div class="status-msg" id="statusMsg"></div>
       <a class="fallback-link" id="fallbackLink" href="#" target="_blank" rel="noopener">Send Order Details via Telegram Support →</a>
       <p style="font-size:0.75rem;color:var(--muted);text-align:center;margin:6px 0 0;">
-        Delivery time: <strong>2–10 mins</strong> during active hours (9 AM – 11 PM).
+        Active hours: <strong>11:30 AM – 12:10 AM</strong> and <strong>6 PM – 10 PM</strong>.
       </p>
     </div>
   </div>
@@ -678,7 +678,7 @@
           res = await postWithTimeout(BACKEND_URL, payload, REQUEST_TIMEOUT_MS);
         }
         if (res.ok) {
-          setStatus("Order submitted! Delivery in 2–10 mins during active hours.", "#15803d");
+          setStatus("Order submitted! We'll process it during active hours.", "#15803d");
           setTimeout(() => closeSheet(), 1200);
         } else {
           setStatus(`Backend returned HTTP ${res.status}. Check your Render route.`, "#b91c1c");
